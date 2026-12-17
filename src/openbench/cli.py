@@ -1149,7 +1149,7 @@ def build_parser() -> argparse.ArgumentParser:
     pc_src = pc.add_mutually_exclusive_group(required=True)
     pc_src.add_argument(
         "--runs", nargs=2, default=None, metavar=("RUN_A", "RUN_B"),
-        help="Two run IDs or run directories to compare.",
+        help="Two run IDs to pair, looked up under --experiments-dir.",
     )
     pc_src.add_argument(
         "--results", nargs=2, default=None, metavar=("EVAL_A", "EVAL_B"),
@@ -1157,7 +1157,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     pc.add_argument(
         "--experiments-dir", type=str, default=None,
-        help="Directory holding the runs named by --runs.",
+        help="Directory holding the runs named by --runs (default: experiments).",
     )
     pc.add_argument("--seed", type=int, default=0, help="Preference-order seed (default 0).")
     pc.add_argument("--output", required=True, type=str, help="Output directory for tasks.jsonl.")
@@ -1181,7 +1181,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     pv.add_argument(
         "--annotations", required=True, nargs="+",
-        help="Validated human annotation files for that key.",
+        help="Annotation files to check against the key.",
     )
     pv.add_argument("--annotators", type=str, default=None, help="Optional roster file (one annotator ID per line).")
     pv.add_argument(
@@ -1199,7 +1199,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     pa.add_argument(
         "--key", required=True, nargs="+",
-        help="Preference task key for agreement with people.",
+        help="One or more preference task key files; several pairs are analysed together.",
     )
     pa.add_argument(
         "--annotations", required=True, nargs="+",
@@ -1215,7 +1215,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     pa.add_argument(
         "--confidence-level", type=float, default=0.95,
-        help="Confidence interval level between 0 and 1 (default: 0.95).",
+        help="Confidence interval level between 0.5 and 0.999 (default: 0.95).",
     )
     pa.add_argument(
         "--resamples", type=int, default=10_000,
